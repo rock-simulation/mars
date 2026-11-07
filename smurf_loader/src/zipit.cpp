@@ -332,7 +332,9 @@ namespace mars {
       while (err==UNZ_OK) {
         //std::cout<<"in der schleife"<<std::endl;
         char currentFilename[currentFilenameSize+1];
-        err=unzGetCurrentFileInfo(unZipHandle, NULL, currentFilename,
+        // libminizip does not accept NULL for the unz_file_info argument
+        unz_file_info currentFileInfo;
+        err=unzGetCurrentFileInfo(unZipHandle, &currentFileInfo, currentFilename,
                                   size_t(currentFilenameSize)-1, NULL, 0, NULL, 0);
         if (err==UNZ_OK) {
           filename.assign(currentFilename);
@@ -370,7 +372,7 @@ namespace mars {
                                                       filenameBufferSize));
         }
         // get the filename
-        unzGetCurrentFileInfo(zFile, NULL, filenameBuffer, filenameBufferSize,
+        unzGetCurrentFileInfo(zFile, &info, filenameBuffer, filenameBufferSize,
                               NULL, 0, NULL, 0);
         FILE *fd = fopen(filenameBuffer, "wb");
         unzOpenCurrentFile(zFile);
