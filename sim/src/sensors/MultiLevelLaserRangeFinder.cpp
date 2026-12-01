@@ -305,7 +305,7 @@ void MultiLevelLaserRangeFinder::update(std::vector<draw_item>* drawItems) {
             const int curImagePos = y*width + x;
             
             const float &dist(lookup.sensor->distImage.data[curImagePos]);
-            if(boost::math::isnormal( dist ))
+            if(std::isnormal( dist ))
             {
                 rayValues[curScanPos] = (dist * lookup.directionVector).norm();
                 
