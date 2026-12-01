@@ -81,6 +81,11 @@ namespace mars {
       std::vector<NodePhysics*> comp_nodes;
     };
 
+      struct external_contact {
+          dBodyID body;
+          dContact contact;
+      };
+
     /**
      * Declaration of the physical class, that implements the
      * physics interface.
@@ -102,7 +107,8 @@ namespace mars {
                                       const double r,
                                       std::vector<utils::Vector> &contacts,
                                       std::vector<double> &depths) const;
-
+      void addContact(dBodyID b1, utils::Vector &point, utils::Vector &normal, interfaces::sReal depth,
+                      interfaces::contact_params &cp1, interfaces::contact_params &cp2);
       // this functions are used by the other physical classes
       dWorldID getWorld(void) const;
       dSpaceID getSpace(void) const;
@@ -134,6 +140,7 @@ namespace mars {
       std::vector<interfaces::draw_item> draw_intern;
       std::vector<interfaces::draw_item> draw_extern;
       std::vector<dJointFeedback*> contact_feedback_list;
+      std::vector<external_contact> externalContacts;
       bool create_contacts, log_contacts;
       int num_contacts;
       int ray_collision;

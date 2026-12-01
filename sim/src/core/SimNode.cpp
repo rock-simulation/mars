@@ -218,7 +218,7 @@ namespace mars {
                                       bool move_group) {
       MutexLocker locker(&iMutex);
       bool update = false;
-      Vector diff;
+      Vector diff(0,0,0);
 
       if(sNode.pos != newPosition) {
         update = true;
@@ -926,6 +926,13 @@ namespace mars {
       fRotation.z() = value;
       package.get(7, &value);
       fRotation.w() = value;
+    }
+
+    void SimNode::addContact(utils::Vector &point, utils::Vector &normal,
+                             sReal depth, interfaces::contact_params &c_params_other) {
+      if(my_interface) {
+        my_interface->addContact(point, normal, depth, c_params_other);
+      }
     }
 
   } // end of namespace sim
